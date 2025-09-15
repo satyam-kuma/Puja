@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Puja Pandal 2025</title>
+<style>
+  :root{
+    --accent:#c0392b;
+    --accent-2:#e74c3c;
+    --muted:#6b6b6b;
+    --cream:#fff7f2;
+    --card:#fff;
+    --shadow: 0 6px 18px rgba(0,0,0,0.12);
+    --radius:14px;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--cream);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header / hero */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    background:#000;
+  }
+  .hero .banner{
+    display:block;
+    width:100%;
+    height:360px;              /* banner height */
+    object-fit:cover;
+    object-position:center;
+    filter: saturate(1.05);
+  }
+  .hero .hero-band{
+    position: absolute;
+    left:0; right:0;
+    bottom:0;
+    background: linear-gradient(90deg,var(--accent) 0%, var(--accent-2) 100%);
+    color:#fff;
+    padding:28px 0;
+    text-align:center;
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.12);
+  }
+  .hero h1{
+    margin:0;
+    font-size:38px;
+    letter-spacing:1px;
+    font-weight:800;
+  }
+  .hero p{ margin:8px 0 0; opacity:0.95; font-weight:600; color: #ffecec; }
+
+  /* Nav */
+  nav{
+    background:var(--card);
+    padding:14px 18px;
+    box-shadow: var(--shadow);
+    position:sticky;
+    top:0;
+    z-index:40;
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    justify-content:center;
+  }
+  nav a{
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:700;
+    letter-spacing:0.4px;
+  }
+
+  /* Page container */
+  .wrap{ max-width:var(--maxw); margin:34px auto; padding:0 20px; }
+
+  /* Gallery */
+  .gallery{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap:18px;
+    align-items:center;
+  }
+  .gallery .thumb{
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    text-align:center;
+    padding:12px;
+  }
+  .gallery img{ width:100%; height:140px; object-fit:cover; border-radius:10px; display:block; }
+
+  .section-title{
+    text-align:center;
+    color:var(--accent);
+    font-size:26px;
+    font-weight:800;
+    margin:6px 0 18px;
+  }
+
+  /* main grid: left form, right records */
+  .main-grid{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:start;
+    margin-top:28px;
+  }
+  @media (max-width:980px){
+    .main-grid{ grid-template-columns:1fr; }
+  }
+
+  /* Form */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow:var(--shadow);
+  }
+  form label{ display:block; font-weight:700; margin-top:10px; color:var(--muted); }
+  form input, form select, form textarea{
+    width:100%;
+    padding:10px 12px;
+    margin-top:6px;
+    border-radius:10px;
+    border:1px solid #e6e0dc;
+    font-size:14px;
+    background:#fff;
+  }
+  form input[type="date"]{ padding:9px 12px; }
+  form textarea{ min-height:72px; resize:vertical; }
+  .btn{
+    display:inline-block;
+    width:100%;
+    margin-top:14px;
+    background:var(--accent);
+    color:#fff;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:800;
+    border:0;
+    cursor:pointer;
+    font-size:16px;
+  }
+  .btn:active{ transform:translateY(1px); }
+
+  /* Records right column */
+  .records{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .records .table-wrap{
+    overflow:auto;
+    background:var(--card);
+    padding:16px;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+  }
+  table{ width:100%; border-collapse:collapse; font-size:13px; color:#222; }
+  th, td{
+    padding:8px 10px;
+    border-bottom:1px dashed #eee;
+    text-align:left;
+  }
+  th{ font-weight:800; color:var(--accent); background:transparent; }
+  .totals{
+    background:#fff3cd;
+    padding:12px;
+    border-radius:10px;
+    font-weight:800;
+    text-align:center;
+  }
+
+  /* QR card */
+  .qr{
+    margin-top:12px;
+    background:#fff;
+    border-radius:10px;
+    padding:12px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    box-shadow:var(--shadow);
+  }
+
+  /* Committee */
+  .committee{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap:18px;
+  }
+  .member{
+    background:var(--card);
+    padding:14px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+  }
+  .member img{ width:100px; height:100px; border-radius:50%; object-fit:cover; }
+
+  /* small toast */
+  .toast{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    background:#1a7f2a;
+    color:#fff;
+    padding:12px 16px;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    display:none;
+    z-index:120;
+    font-weight:700;
+  }
+
+  footer{ text-align:center; padding:26px 0 80px; color:#555; font-size:14px; margin-top:40px; }
+</style>
+</head>
+<body>
+
+<!-- HERO with Durga banner. Save the generated image to assets/durga.png -->
+<section class="hero" aria-label="Hero">
+  <img class="banner" src="https://tse3.mm.bing.net/th/id/OIP.d7zXdw-E71mgK6UzHv7ypwHaEK?pid=Api&P=0&h=180S" alt="Goddess Durga Banner (save as assets/durga.png)">
+  <div class="hero-band" role="banner">
+    <h1>HARMU PUJA PANDAL </h1>
+    <h2>PANCH MANDIR</h2>
+    <p>Faith • Culture • Unity</p>
+  </div>
+</section>
+
+<!-- navigation -->
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#gallery">GALLERY</a>
+    <a href="#chanda">CHANDA COLLECTION</a>
+    <a href="#records">RECORDS</a>
+    <a href="#committee">COMMITTEE</a>
+  </div>
+</nav>
+
+<!-- page wrapper -->
+<div class="wrap">
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="section-title">All Years Gallery</div>
+    <div class="gallery" aria-hidden="false">
+      
+      <div class="thumb"><img src="https://i.ytimg.com/vi/U4PTg5zsH4U/maxresdefault.jpg" alt="Pandal 2022"><div style="margin-top:8px;color:var(--muted);font-weight:700;">Pandal 2022</div></div>
+      <div class="thumb"><img src="https://i.ytimg.com/vi/7ZMU6qz8cto/maxresdefault.jpg" alt="Pandal 2023"><div style="margin-top:8px;color:var(--muted);font-weight:700;">Pandal 2023</div></div>
+      <div class="thumb"><img src="https://i.ytimg.com/vi/FiggyxgXTMo/maxresdefault.jpg" alt="Pandal 2024"><div style="margin-top:8px;color:var(--muted);font-weight:700;">Pandal 2024</div></div>
+      <div class="thumb"><img src="https://wallpapercave.com/wp/wp9294577.jpg" alt="Pandal 2025"><div style="margin-top:8px;color:var(--muted);font-weight:700;">Pandal 2025</div></div>
+    </div>
+  </section>
+
+  <!-- main grid (form | records) -->
+  <div class="main-grid">
+    <!-- left: form -->
+    <div>
+      <div class="section-title" style="text-align:left; margin-left:6px;">Contribute Chanda</div>
+      <div class="card">
+        <form id="chandaForm">
+          <label for="year">Year</label>
+          <select id="year" required></select>
+
+          <label for="date">Date</label>
+          <input id="date" type="date" required>
+
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Full name" required>
+
+          <label for="address">Address</label>
+          <textarea id="address" placeholder="Street / area" ></textarea>
+
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="10-digit number">
+
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" type="number" min="0" step="1" placeholder="Enter amount" required>
+
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="ok">OK</option>
+            <option value="due">Due</option>
+          </select>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-top:12px;">
+            <!-- small QR preview - replace with real QR as needed -->
+            <div style="width:120px;height:120px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);">
+              <img src="qr.jpg" alt="QR" style="width:88px;height:88px;object-fit:contain;">
+            </div>
+            <div style="flex:1;color:var(--muted);">
+              <div style="font-weight:800;margin-bottom:6px">Scan to Pay</div>
+              <div style="font-size:13px">Use your UPI/Wallet to scan the QR and complete payment. Or record manually here.</div>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- right: records -->
+    <aside class="records">
+      <div class="section-title" style="text-align:left; margin-left:6px;">Chanda Records</div>
+      <div class="card table-wrap">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+          <label style="font-weight:800;color:var(--muted);">Filter Year:</label>
+          <select id="filterYear" style="padding:8px;border-radius:8px;border:1px solid #eee;">
+            <option value="all">All Years</option>
+          </select>
+          <button id="downloadCsv" style="margin-left:auto;padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:800;cursor:pointer;">Export CSV</button>
+        </div>
+
+        <table id="collectionTable" aria-live="polite">
+          <thead>
+            <tr><th>Year</th><th>Date</th><th>Name</th><th>Amount</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="qr" style="margin-top:12px;">
+          <div style="text-align:center">
+            <img src="qr.jpg" alt="QR" style="width:96px;height:96px;object-fit:contain;"><div style="font-weight:700;margin-top:6px;color:var(--muted)">Scan QR to Pay</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="totals card" id="totalsBox" style="text-align:center;">
+        Total Collected: ₹<span id="totalOk">0</span><br>
+        Total Due: ₹<span id="totalDue">0</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Committee -->
+ <!-- <section id="committee" style="margin-top:30px;">
+  <div class="section-title">Committee Members</div>
+  <div class="committee">
+    <div class="member">
+      <img src="nishant.jpeg" alt="Ajay Kumar">
+      <h4 style="margin:10px 0 4px">Ajay Kumar</h4>
+      <div style="color:#555">President<br>📞 6204520148</div>
+    </div>
+    <div class="member">
+      <img src="images/nishant.jpeg" alt="Nishant Singh Rajput">
+      <h4 style="margin:10px 0 4px">Nishant Singh Rajput</h4>
+      <div style="color:#555">Secretary<br>📞 7667297889</div>
+    </div>
+    <div class="member">
+      <img src="images/satyam.jpeg" alt="Satyam Kumar">
+      <h4 style="margin:10px 0 4px">Satyam Kumar</h4>
+      <div style="color:#555">Treasurer<br>📞 6299007099</div>
+    </div>
+  </div>
+</section> -->
+
+<section id="committee" style="margin-top:30px;">
+  <div class="section-title" style="text-align:center; font-size:24px; margin-bottom:20px;">Committee Members</div>
+  
+  <div class="committee" style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; transition: transform 0.3s;">
+    
+    <!-- Card 1 -->
+    <div class="member" style="text-align:center; background:#f9f9f9; padding:20px; border-radius:10px; width:200px; box-shadow:0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s; cursor:pointer;"
+         onmouseover="this.style.transform='scale(1.05)'" 
+         onmouseout="this.style.transform='scale(1)'">
+      <img src="ajay.jpg" alt="Ajay Kumar" style="width:150px; height:150px; border-radius:50%; object-fit:cover;">
+      <h4 style="margin:10px 0 4px">Ajay Kumar</h4>
+      <div style="color:#555">President<br>📞 6204520148</div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="member" style="text-align:center; background:#f9f9f9; padding:20px; border-radius:10px; width:200px; box-shadow:0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s; cursor:pointer;"
+         onmouseover="this.style.transform='scale(1.05)'" 
+         onmouseout="this.style.transform='scale(1)'">
+     <!-- <img src="C:\Users\hp\Downloads/WhatsApp Image 2025-09-11 at 10.50.21 PM.jpeg" alt="Nishant Singh Rajput" style="width:150px; height:150px; border-radius:50%; object-fit:cover;"> 
+        -->
+     <img src="nishant.jpg" alt="Nishant Singh Rajput" style="width:150px; height:150px; border-radius:50%; object-fit:cover;">
+
+      <h4 style="margin:10px 0 4px">Nishant Singh Rajput</h4>
+      <div style="color:#555">Karyakarta<br>📞 7667297889</div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="member" style="text-align:center; background:#f9f9f9; padding:20px; border-radius:10px; width:200px; box-shadow:0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s; cursor:pointer;"
+         onmouseover="this.style.transform='scale(1.05)'" 
+         onmouseout="this.style.transform='scale(1)'">
+      <img src="satyam.jpg" alt="Satyam Kumar" style="width:150px; height:150px; border-radius:50%; object-fit:cover;">
+      <h4 style="margin:10px 0 4px">Satyam Kumar</h4>
+      <div style="color:#555">Developer<br>📞 6299007099</div>
+    </div>
+
+  </div>
+</section>
+
+
+
+  <footer>
+    &copy; <span id="yearNow"></span> Puja Pandal Committee — All rights reserved
+  </footer>
+</div>
+
+<!-- little toast -->
+<div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+<script>
+  // ----- Data storage: localStorage key
+  const STORAGE_KEY = 'puja_chanda_v1';
+
+  // DOM refs
+  const yearSelect = document.getElementById('year');
+  const filterYear = document.getElementById('filterYear');
+  const form = document.getElementById('chandaForm');
+  const tbody = document.querySelector('#collectionTable tbody');
+  const totalOkEl = document.getElementById('totalOk');
+  const totalDueEl = document.getElementById('totalDue');
+  const toast = document.getElementById('toast');
+  const downloadCsv = document.getElementById('downloadCsv');
+
+  // populate year selects 2025..3000
+  (function populateYears(){
+    for(let y=2025; y<=3000; y++){
+      let o = document.createElement('option'); o.value = y; o.textContent = y;
+      yearSelect.appendChild(o);
+    }
+    // preselect current year
+    yearSelect.value = new Date().getFullYear();
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+  })();
+
+  // load records
+  let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+  function saveRecords(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }
+
+  // render filter options based on stored records
+  function renderFilterOptions(){
+    const years = Array.from(new Set(records.map(r=>r.year))).sort((a,b)=>b-a);
+    filterYear.innerHTML = '<option value="all">All Years</option>';
+    years.forEach(y=>{
+      const o = document.createElement('option'); o.value = y; o.textContent = y; filterYear.appendChild(o);
+    });
+    // keep selection if possible
+  }
+
+  // render records
+  function renderRecords(){
+    const sel = filterYear.value || 'all';
+    tbody.innerHTML = '';
+    let totalOk = 0, totalDue = 0;
+    const sorted = records.slice().sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+    sorted.forEach(r=>{
+      if(sel !== 'all' && String(r.year) !== String(sel)) return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = <td>${r.year}</td><td>${r.date || ''}</td><td>${escapeHtml(r.name)}</td><td>₹${Number(r.amount||0).toLocaleString()}</td><td>${r.status}</td>;
+      tbody.appendChild(tr);
+      if(r.status === 'ok') totalOk += Number(r.amount||0);
+      else totalDue += Number(r.amount||0);
+    });
+    totalOkEl.textContent = totalOk.toLocaleString();
+    totalDueEl.textContent = totalDue.toLocaleString();
+  }
+
+  // safe HTML escape
+  function escapeHtml(s){
+    if(!s) return '';
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // show toast
+  function showToast(msg='Saved'){
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    setTimeout(()=> toast.style.display='none', 3000);
+  }
+
+  // form submit
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const data = {
+      year: document.getElementById('year').value,
+      date: document.getElementById('date').value,
+      name: document.getElementById('name').value.trim(),
+      address: document.getElementById('address').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      amount: Number(document.getElementById('amount').value) || 0,
+      status: document.getElementById('status').value
+    };
+    // minimal validation
+    if(!data.name || !data.amount){ alert('Please enter name and amount'); return; }
+
+    records.push(data);
+    saveRecords();
+    renderFilterOptions();
+    renderRecords();
+    form.reset();
+    // keep year selected
+    document.getElementById('year').value = data.year;
+    // show toast
+    showToast(✅ Thank you ${data.name}! Stored for ${data.year});
+  });
+
+  // filter change
+  filterYear.addEventListener('change', renderRecords);
+
+  // CSV export
+  downloadCsv.addEventListener('click', ()=>{
+    if(records.length === 0){ alert('No records to export'); return; }
+    const header = ['year','date','name','address','phone','amount','status'];
+    const rows = records.map(r => header.map(h => "${String(r[h]||'').replace(/"/g,'""')}").join(','));
+    const csv = [header.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'puja_chanda_records.csv'; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // init UI
+  renderFilterOptions();
+  renderRecords();
+
+  // Optional: clicking gallery thumbs opens image in new tab (lightbox could be added)
+  document.querySelectorAll('.gallery img').forEach(img=>{
+    img.addEventListener('click', ()=> window.open(img.src, '_blank'));
+  });
+
+  // Make date default to today
+  document.getElementById('date').valueAsDate = new Date();
+</script>
+</body>
+</html>
